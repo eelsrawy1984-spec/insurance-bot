@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد نماذج التأمين الاجتماعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --primary: #0f4c81;
+      --primary-dark: #093357;
+      --accent: #188063;
+      --text: #1b2430;
+      --muted: #5f6e7d;
+      --border: #e1e8ef;
+      --bot-bubble: #eef3f8;
+      --user-bubble: #0f4c81;
+      --shadow: 0 12px 32px rgba(15, 76, 129, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #dce9f5 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .chat-app {
+      width: 100%;
+      max-width: 780px;
+      height: 88vh;
+      max-height: 820px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .quick-chips {
+      padding: 10px 18px;
+      background: #f9fbfd;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      line-height: 1.65;
+      font-size: 0.94rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bot-bubble);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bubble);
+      color: #fff;
+      border-bottom-left-radius: 4px;
+    }
+
+    .results-grid {
+      margin-top: 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .form-num {
+      background: #e6f4f0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .form-cat {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .download-link {
+      align-self: flex-start;
+      margin-top: 4px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .download-link:hover {
+      background: var(--primary-dark);
+    }
+
+    .composer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      gap: 10px;
+    }
+
+    .composer input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .composer input:focus {
+      border-color: var(--primary);
+    }
+
+    .composer button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .composer button:hover {
+      background: var(--primary-dark);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .chat-app {
+        height: 94vh;
+        border-radius: 14px;
+      }
+      .msg {
+        max-width: 94%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="chat-app">
+    <header class="chat-header">
+      <div class="brand">
+        <div class="brand-badge">تأمين</div>
+        <div>
+          <h1>مساعد نماذج التأمين الاجتماعي</h1>
+          <p>ابحث باسم الخدمة أو رقم النموذج واحصل على رابط التحميل مباشرة</p>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetBtn" type="button">محادثة جديدة</button>
+    </header>
+
+    <section class="quick-chips" aria-label="استفسارات سريعة">
+      <button class="chip" data-q="طلب صرف مستحقات تأمينية">صرف مستحقات تأمينية</button>
+      <button class="chip" data-q="اشتراك منشأة">اشتراك منشأة</button>
+      <button class="chip" data-q="مبالغ موقوفة أو معلاة">مبالغ موقوفة</button>
+      <button class="chip" data-q="تقسيط مبالغ مستحقة">تقسيط مستحقات</button>
+      <button class="chip" data-q="إقرار عدم زواج">إقرار عدم زواج</button>
+    </section>
+
+    <section class="messages" id="messages" aria-live="polite"></section>
+
+    <form class="composer" id="chatForm">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="مثال: طلب صرف مستحقات تأمينية أو رقم 47..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit">إرسال</button>
+    </form>
+  </main>
+
+  <script>
+    const FORMS_DB = [
+      {
+        number: "20",
+        title: "طلب صرف مستحقات تأمينية",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["مستحقات", "صرف", "معاش", "وفاة", "هجرة", "سجن"],
+        url: "https://drive.google.com/file/d/1BC7kpo75nxf0hivzSrascs-JS93q_3Ro/view?usp=drivesdk"
+      },
+      {
+        number: "1",
+        title: "طلب اشتراك مؤمن عليه",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["اشتراك", "عامل", "مؤمن عليه", "تعيين", "إصابة عمل"],
+        url: "https://drive.google.com/file/d/1BNRJ5fkHbvpBuFwuGWp5jtucZpVuyQde/view?usp=drivesdk"
+      },
+      {
+        number: "2 مكرر",
+        title: "طلب اشتراك منشأة",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["منشأة", "شركة", "اشتراك", "سجل تجاري", "بطاقة ضريبية"],
+        url: "https://drive.google.com/file/d/1fBVD8RHKIC-5K6UvCEYlHj2GRmQHw_Nf/view?usp=drivesdk"
+      },
+      {
+        number: "11",
+        title: "توقيع صاحب العمل أو المدير المسؤول",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["توقيع", "معتمد", "تفويض", "مدير مسؤول", "بصمة"],
+        url: "https://drive.google.com/file/d/1cjTPG6VkxTZGA6QjCMgZaSbBDethsp5A/view?usp=drivesdk"
+      },
+      {
+        number: "12",
+        title: "إخطار (تغيير - تحديث) في بيانات المنشأة",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["تحديث", "تغيير بيانات", "عنوان", "كيان قانوني", "منشأة"],
+        url: "https://drive.google.com/file/d/1JHm7Q5tKQGDEmTL_z4bQl61QUjKdrg3U/view?usp=drivesdk"
+      },
+      {
+        number: "19",
+        title: "إقرار الرغبة في اشتراك عن إجازة خاصة",
+        category: "الإقرارات والإجازات",
+        keywords: ["إجازة خاصة", "اشتراك", "إقرار", "رغبة"],
+        url: "https://drive.google.com/file/d/1LoB6uTYC_XirehIR6jxOLuzWWtSftaJs/view?usp=drivesdk"
+      },
+      {
+        number: "19 مكرر",
+        title: "إقرار الرغبة في اشتراك عن إجازة للمستحقين",
+        category: "الإقرارات والإجازات",
+        keywords: ["مستحقين", "إجازة", "إقرار", "ورثة"],
+        url: "https://drive.google.com/file/d/1gnW6hS-4NvgUpSK9SdDI6ibfbMD-2UWn/view?usp=drivesdk"
+      },
+      {
+        number: "23",
+        title: "إخطار وقوع إصابة عمل خارج البلاد",
+        category: "الإصابات واللجان الطبية",
+        keywords: ["إصابة عمل", "خارج البلاد", "بالخارج", "إخطار"],
+        url: "https://drive.google.com/file/d/1GowbZ9OfJ9i41NkjEXvy5btp5T01NzwS/view?usp=drivesdk"
+      },
+      {
+        number: "24",
+        title: "إخطار وقوع إصابة عمل ناتجة عن الإجهاد",
+        category: "الإصابات واللجان الطبية",
+        keywords: ["إجهاد", "إصابة عمل", "إرهاق", "إخطار"],
+        url: "https://drive.google.com/file/d/1GX5ioW23d7vKmcmorLmIcN29ijC_pXB0/view?usp=drivesdk"
+      },
+      {
+        number: "25",
+        title: "طلب العرض على لجنة التحكيم الطبي",
+        category: "الإصابات واللجان الطبية",
+        keywords: ["تحكيم طبي", "لجنة طبية", "تظلم طبي", "عجز"],
+        url: "https://drive.google.com/file/d/16OM1wNaiY6knQICjgQFN9eTfqsIEZgii/view?usp=drivesdk"
+      },
+      {
+        number: "26",
+        title: "طلب صرف تعويض بطالة",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["بطالة", "تعويض", "فصل", "تعطل"],
+        url: "https://drive.google.com/file/d/1y-9ZKbk1jsKRs3sY56ujrbD2FNZKP-y-/view?usp=drivesdk"
+      },
+      {
+        number: "28",
+        title: "طلب صرف الحقوق التأمينية لحالات المستفيدين",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["مستفيدين", "ورثة", "وفاة", "جنازة", "أرملة"],
+        url: "https://drive.google.com/file/d/1A95SomAmRVHysWSmNZjtNtYQsUYikRSN/view?usp=drivesdk"
+      },
+      {
+        number: "29",
+        title: "طلب صرف الحقوق التأمينية للأخوة والأخوات",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["أخوة", "أخوات", "إعالة", "مستفيدين"],
+        url: "https://drive.google.com/file/d/1pfIFBBJubk_Z0Gdj84kn3XE-50RM7CjQ/view?usp=drivesdk"
+      },
+      {
+        number: "30",
+        title: "طلب صرف الحقوق التأمينية لحالات المستفيدين",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["مستفيدين", "صرف معاش", "أبناء", "والدين"],
+        url: "https://drive.google.com/file/d/1yw3iOPKd2yRAm1tMAmXBh0XTgMuLxHPJ/view?usp=drivesdk"
+      },
+      {
+        number: "31",
+        title: "طلب صرف تعويض الأجر ومصاريف الانتقال",
+        category: "الإصابات واللجان الطبية",
+        keywords: ["تعويض أجر", "انتقال", "إصابة", "مرض"],
+        url: "https://drive.google.com/file/d/15IUwuK6vsZDC8humyV0b7-fWxGRsfsJu/view?usp=drivesdk"
+      },
+      {
+        number: "32",
+        title: "طلب صرف منحة (زواج / قطع)",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["منحة", "زواج", "قطع", "معاش"],
+        url: "https://drive.google.com/file/d/1Hj21N6T6bHXYolrp-ffL9h-Kr_pM10mZ/view?usp=drivesdk"
+      },
+      {
+        number: "36",
+        title: "إقرار بحدوث تغيير في شروط استحقاق المعاش",
+        category: "الإقرارات والإجازات",
+        keywords: ["تغيير شروط", "استحقاق", "معاش", "زواج", "تخرج"],
+        url: "https://drive.google.com/file/d/1sjiulDKazRmejtNu6a3WWvIDRgsHR2Bd/view?usp=drivesdk"
+      },
+      {
+        number: "46",
+        title: "طلب بيان عن حالة تأمينية / بيان معاش",
+        category: "الأرقام التأمينية والبيانات",
+        keywords: ["بيان معاش", "حالة تأمينية", "برنت", "كشف"],
+        url: "https://drive.google.com/file/d/15sQcgySZlbfWGs0m7BJlKZuGX7_bIdqC/view?usp=drivesdk"
+      },
+      {
+        number: "47",
+        title: "طلب تسجيل أو تعديل رقم تأميني",
+        category: "الأرقام التأمينية والبيانات",
+        keywords: ["رقم تأميني", "تسجيل", "تعديل", "مواليد"],
+        url: "https://drive.google.com/file/d/1sLGJoU_69lGzShOacaQ8o4ME9F1a0tmV/view?usp=drivesdk"
+      },
+      {
+        number: "47 مكرر",
+        title: "طلب تسجيل أو تعديل رقم تأميني لأجنبي",
+        category: "الأرقام التأمينية والبيانات",
+        keywords: ["أجنبي", "جواز سفر", "رقم تأميني", "إقامة"],
+        url: "https://drive.google.com/file/d/1ZBoTwIRNs4kibvD-rPAg7uzZq6mfvwWP/view?usp=drivesdk"
+      },
+      {
+        number: "49",
+        title: "طلب تعديل (قائم صرف - جهة الصرف)",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["تعديل جهة الصرف", "بنك", "بريد", "ميزة", "قائم صرف"],
+        url: "https://drive.google.com/file/d/1IJjDEb_674IOyYlv5PhSxEMw1M-Vl01Z/view?usp=drivesdk"
+      },
+      {
+        number: "52",
+        title: "إقرار بعدم الالتحاق بعمل أو مزاولة مهنة",
+        category: "الإقرارات والإجازات",
+        keywords: ["عدم عمل", "مزاولة مهنة", "إقرار", "معاش"],
+        url: "https://drive.google.com/file/d/18WyUAhppalSJgtDZ83NE0plRNgE1LRcX/view?usp=drivesdk"
+      },
+      {
+        number: "53",
+        title: "إقرار بعدم زواج",
+        category: "الإقرارات والإجازات",
+        keywords: ["عدم زواج", "أرملة", "بنت", "أخت", "إقرار"],
+        url: "https://drive.google.com/file/d/1XwkVVmWgP0unoKEN3HGRbn-PF6JrYe2x/view?usp=drivesdk"
+      },
+      {
+        number: "56",
+        title: "طلب صرف المبالغ الموقوفة أو المعلاة",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["موقوفة", "معلاة", "مستحقات", "صرف"],
+        url: "https://drive.google.com/file/d/1GDr_Lhu2ov4zEGX_h7RYbn6Q_GjSDxxv/view?usp=drivesdk"
+      },
+      {
+        number: "58",
+        title: "طلب تحويل للكشف الطبي لإثبات حالة العجز",
+        category: "الإصابات واللجان الطبية",
+        keywords: ["كشف طبي", "عجز", "لجنة طبية", "تحويل"],
+        url: "https://drive.google.com/file/d/1Q3fTJMUPnhsex7OwHV-09S8nRMvwWa5b/view?usp=drivesdk"
+      },
+      {
+        number: "59",
+        title: "طلب العرض على لجنة عدم وجود عمل آخر / التظلم",
+        category: "الإصابات واللجان الطبية",
+        keywords: ["عدم وجود عمل آخر", "تظلم", "عجز جزئي"],
+        url: "https://drive.google.com/file/d/1VHLy4pbg_ZAkhQxcRcwFVO2O8THlhgUU/view?usp=drivesdk"
+      },
+      {
+        number: "61",
+        title: "طلب تخفيض اشتراكات التأمين الاجتماعي",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["تخفيض اشتراكات", "إصابات العمل", "مرض", "حقوق مالية"],
+        url: "https://drive.google.com/file/d/1-IKuYzb951EHgNeBDrBNC4X3Xf5t3uvP/view?usp=drivesdk"
+      },
+      {
+        number: "61 مكرر",
+        title: "طلب تخفيض اشتراكات التأمين (العلاج والرعاية الطبية)",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["تخفيض", "رعاية طبية", "علاج", "اشتراكات"],
+        url: "https://drive.google.com/file/d/1M1lHtosuV4DTVXuKUJsZC_y8Z3PfTYHF/view?usp=drivesdk"
+      },
+      {
+        number: "62",
+        title: "تظلم من قرار لجنة الإجهاد",
+        category: "الإصابات واللجان الطبية",
+        keywords: ["تظلم", "لجنة الإجهاد", "إجهاد"],
+        url: "https://drive.google.com/file/d/1ar_1pB9S8Cq8milqZ1X67kAASpPpWi_q/view?usp=drivesdk"
+      },
+      {
+        number: "63",
+        title: "طلب صرف إعانة العجز",
+        category: "المعاشات وصرف المستحقات",
+        keywords: ["إعانة عجز", "عجز", "صرف"],
+        url: "https://drive.google.com/file/d/11i5yfIepzwV7Fj64v413rg3rRpfwSsSx/view?usp=drivesdk"
+      },
+      {
+        number: "68",
+        title: "طلب العرض على لجنة فحص المنازعات",
+        category: "الشكاوى واللجان",
+        keywords: ["منازعات", "لجنة", "نزاع", "تظلم"],
+        url: "https://drive.google.com/file/d/1Bn1VRRgBEZRLldK3KZU37z7fkzDYB-qa/view?usp=drivesdk"
+      },
+      {
+        number: "73",
+        title: "طلب تقسيط مبالغ مستحقة",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["تقسيط", "أقساط", "مديونية", "مبالغ مستحقة"],
+        url: "https://drive.google.com/file/d/1EXf3AbD4tQi1P-BzYgxef-NhS3YGF7d2/view?usp=drivesdk"
+      },
+      {
+        number: "74",
+        title: "طلب أداء القيمة الحالية للأقساط",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["قيمة حالية", "أقساط", "سداد مبكر"],
+        url: "https://drive.google.com/file/d/1KlDMjY8nAh_Jt5bHQnGUslYNCUofhMKe/view?usp=drivesdk"
+      },
+      {
+        number: "76",
+        title: "طلب إنهاء اشتراك منشأة",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["إنهاء اشتراك", "إغلاق منشأة", "تصفية", "إيقاف"],
+        url: "https://drive.google.com/file/d/146UegCo0qWcS7vKEXwg1ORIQfKxzO4Ve/view?usp=drivesdk"
+      },
+      {
+        number: "77",
+        title: "طلب العرض على لجنة بحث اعتراضات أصحاب الأعمال",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["اعتراضات", "أصحاب الأعمال", "لجنة"],
+        url: "https://drive.google.com/file/d/1oll-R7mxMhBqAVVp2SuBiaOvom9tcVUE/view?usp=drivesdk"
+      },
+      {
+        number: "78",
+        title: "طلب استرداد / تحويل الرصيد الدائن",
+        category: "المنشآت وأصحاب الأعمال",
+        keywords: ["رصيد دائن", "استرداد", "تحويل رصيد"],
+        url: "https://drive.google.com/file/d/1rIY95c3nEEegsRhaiSTUyJrEKuFxlPHJ/view?usp=drivesdk"
+      }
+    ];
+
+    const messagesEl = document.getElementById("messages");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function normalizeArabic(text) {
+      return text
+        .toLowerCase()
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[\u064B-\u065F]/g, "")
+        .replace(/[^\u0600-\u06FF0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function searchForms(query) {
+      const clean = normalizeArabic(query);
+      const tokens = clean.split(" ").filter(Boolean);
+
+      return FORMS_DB
+        .map((item) => {
+          const hayTitle = normalizeArabic(item.title);
+          const hayCat = normalizeArabic(item.category);
+          const hayNum = normalizeArabic(item.number);
+          const hayKw = normalizeArabic(item.keywords.join(" "));
+
+          let score = 0;
+          if (hayNum === clean || hayTitle.includes(clean)) score += 20;
+
+          for (const t of tokens) {
+            if (hayNum === t) score += 15;
+            if (hayTitle.includes(t)) score += 6;
+            if (hayKw.includes(t)) score += 4;
+            if (hayCat.includes(t)) score += 2;
+          }
+
+          return { item, score };
+        })
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4)
+        .map((entry) => entry.item);
+    }
+
+    function appendMessage(sender, text, results = []) {
+      const msg = document.createElement("div");
+      msg.className = `msg ${sender}`;
+
+      const p = document.createElement("div");
+      p.textContent = text;
+      msg.appendChild(p);
+
+      if (results.length > 0) {
+        const grid = docume
