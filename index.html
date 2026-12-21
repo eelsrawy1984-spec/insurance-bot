@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مساعد نماذج التأمين الاجتماعي</title>
+  <title>مساعد نماذج وخدمات التأمين الاجتماعي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -14,6 +14,8 @@
       --primary: #0f4c81;
       --primary-dark: #093357;
       --accent: #188063;
+      --service-badge: #7c3aed;
+      --service-bg: #f3e8ff;
       --text: #1b2430;
       --muted: #5f6e7d;
       --border: #e1e8ef;
@@ -22,11 +24,7 @@
       --shadow: 0 12px 32px rgba(15, 76, 129, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Cairo", system-ui, -apple-system, sans-serif;
@@ -41,9 +39,9 @@
 
     .chat-app {
       width: 100%;
-      max-width: 780px;
-      height: 88vh;
-      max-height: 820px;
+      max-width: 820px;
+      height: 90vh;
+      max-height: 840px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -63,11 +61,7 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
       width: 44px;
@@ -76,20 +70,12 @@
       background: rgba(255, 255, 255, 0.16);
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 700;
     }
 
-    .brand h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .brand p {
-      font-size: 0.78rem;
-      opacity: 0.88;
-    }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+    .brand p { font-size: 0.78rem; opacity: 0.88; }
 
     .reset-btn {
       background: rgba(255, 255, 255, 0.14);
@@ -100,12 +86,9 @@
       font-family: inherit;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .reset-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
+    .reset-btn:hover { background: rgba(255, 255, 255, 0.24); }
 
     .quick-chips {
       padding: 10px 18px;
@@ -144,7 +127,7 @@
     }
 
     .msg {
-      max-width: 86%;
+      max-width: 88%;
       padding: 13px 16px;
       border-radius: 16px;
       line-height: 1.65;
@@ -165,11 +148,7 @@
       border-bottom-left-radius: 4px;
     }
 
-    .results-grid {
-      margin-top: 10px;
-      display: grid;
-      gap: 10px;
-    }
+    .results-grid { margin-top: 10px; display: grid; gap: 10px; }
 
     .form-card {
       background: var(--surface);
@@ -182,6 +161,10 @@
       gap: 6px;
     }
 
+    .form-card.service-card {
+      border-right-color: var(--service-badge);
+    }
+
     .form-card-top {
       display: flex;
       align-items: center;
@@ -190,11 +173,7 @@
       flex-wrap: wrap;
     }
 
-    .form-title {
-      font-weight: 700;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
+    .form-title { font-weight: 700; color: var(--text); font-size: 0.93rem; }
 
     .form-num {
       background: #e6f4f0;
@@ -205,9 +184,21 @@
       border-radius: 999px;
     }
 
-    .form-cat {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .form-card.service-card .form-num {
+      background: var(--service-bg);
+      color: var(--service-badge);
+    }
+
+    .form-cat { font-size: 0.79rem; color: var(--muted); }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.55;
     }
 
     .download-link {
@@ -220,12 +211,9 @@
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 8px;
-      transition: background 0.2s ease;
     }
 
-    .download-link:hover {
-      background: var(--primary-dark);
-    }
+    .download-link:hover { background: var(--primary-dark); }
 
     .composer {
       padding: 14px 16px;
@@ -243,12 +231,9 @@
       font-family: inherit;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
-    .composer input:focus {
-      border-color: var(--primary);
-    }
+    .composer input:focus { border-color: var(--primary); }
 
     .composer button {
       background: var(--primary);
@@ -260,12 +245,9 @@
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .composer button:hover {
-      background: var(--primary-dark);
-    }
+    .composer button:hover { background: var(--primary-dark); }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -273,13 +255,8 @@
     }
 
     @media (max-width: 600px) {
-      .chat-app {
-        height: 94vh;
-        border-radius: 14px;
-      }
-      .msg {
-        max-width: 94%;
-      }
+      .chat-app { height: 94vh; border-radius: 14px; }
+      .msg { max-width: 95%; }
     }
   </style>
 </head>
@@ -289,18 +266,19 @@
       <div class="brand">
         <div class="brand-badge">تأمين</div>
         <div>
-          <h1>مساعد نماذج التأمين الاجتماعي</h1>
-          <p>ابحث باسم الخدمة أو رقم النموذج واحصل على رابط التحميل مباشرة</p>
+          <h1>مساعد نماذج وخدمات التأمين الاجتماعي</h1>
+          <p>اسأل عن الحالة أو اسم الخدمة أو رقم النموذج وسيظهر لك التصنيف والرابط</p>
         </div>
       </div>
       <button class="reset-btn" id="resetBtn" type="button">محادثة جديدة</button>
     </header>
 
     <section class="quick-chips" aria-label="استفسارات سريعة">
+      <button class="chip" data-q="بنت هتغير الحالة الاجتماعية">بنت هتغير الحالة الاجتماعية</button>
       <button class="chip" data-q="طلب صرف مستحقات تأمينية">صرف مستحقات تأمينية</button>
-      <button class="chip" data-q="اشتراك منشأة">اشتراك منشأة</button>
+      <button class="chip" data-q="نفقة شرعية">نفقة شرعية</button>
       <button class="chip" data-q="مبالغ موقوفة أو معلاة">مبالغ موقوفة</button>
-      <button class="chip" data-q="تقسيط مبالغ مستحقة">تقسيط مستحقات</button>
+      <button class="chip" data-q="تأكيد المدد">تأكيد المدد</button>
       <button class="chip" data-q="إقرار عدم زواج">إقرار عدم زواج</button>
     </section>
 
@@ -310,7 +288,7 @@
       <input
         id="userInput"
         type="text"
-        placeholder="مثال: طلب صرف مستحقات تأمينية أو رقم 47..."
+        placeholder="مثال: بنت هتغير الحالة الاجتماعية، إضافة مستفيد، أو رقم 20..."
         autocomplete="off"
         required
       />
@@ -319,258 +297,367 @@
   </main>
 
   <script>
+    const GUIDE_URL = "https://drive.google.com/file/d/1b2KUQND6dEmX-LNhXM7bGwaCia5K6SHd/view?usp=drivesdk";
+
     const FORMS_DB = [
+      /* ================= خدمات نظام المزايا (توجيه ذكي حسب الحالة) ================= */
       {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← تعديل الحالة الاجتماعية",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "يُستخدم عند زواج أو طلاق أو ترمل بنت/أخت/أرملة، أو زواج أخرى.",
+        keywords: ["الحالة الاجتماعية", "بنت هتتزوج", "زواج بنت", "تغيير الحالة", "طلاق", "ترمل", "أرملة", "أخت", "تعديل بيانات مستفيدين", "تعديل مستفيد"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← إضافة مستفيد",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "لإضافة مستفيد جديد (أبناء، أرملة، والدين، إخوة) أو في حالة وجود حمل مستكن.",
+        keywords: ["إضافة مستفيد", "مستفيد جديد", "مولود", "إضافة ابن", "إضافة بنت", "إضافة أرملة"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← تعديل بيانات الحمل",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "لتسجيل أو تحديث حالة الحمل المستكن عند الوفاة أو بعد الولادة.",
+        keywords: ["حمل", "حامل", "مستكن", "ولادة", "تعديل الحمل"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← تعديل الحالة التعليمية",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "عند حصول الابن/الأخ على مؤهل، أو استمرار الدراسة، أو انتهاء/انقطاع التعليم.",
+        keywords: ["تعليم", "الحالة التعليمية", "طالب", "مؤهل", "تخرج", "كلية", "معهد", "دراسة", "ابن طالب"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← تعديل حالة العجز عن الكسب",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "لإثبات أو زوال حالة العجز عن الكسب للابن أو الأخ أو البنت أو الزوج.",
+        keywords: ["عجز عن الكسب", "حالة العجز", "عاجز", "زوال العجز", "لجنة طبية"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← تعديل بيانات الإعالة",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "لتعديل شروط الإعالة الخاصة بالإخوة والأخوات والوالدين.",
+        keywords: ["إعالة", "بيانات الإعالة", "يعول", "أخوة", "أخوات", "والدين"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← تاريخ الوفاة",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "لتسجيل وفاة أحد المستفيدين وقطع نصيبه من المعاش.",
+        keywords: ["وفاة مستفيد", "تاريخ الوفاة", "مات", "توفي", "قطع نصيب"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← تعديل بيانات العمل / المعاشات الأخرى",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "عند التحاق المستفيد بعمل أو مزاولة مهنة أو حصوله على معاش آخر أو تعديل الدخل.",
+        keywords: ["عمل مستفيد", "مزاولة مهنة", "معاش آخر", "جمع بين معاشين", "ترك عمل", "دخل"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات المستفيدين ← إعادة توزيع المعاش",
+        category: "خدمة نظام المزايا (تعديل بيانات المستفيدين)",
+        note: "لإعادة توزيع أنصبة المعاش بين باقي المستفيدين بعد قطع أو إضافة مستفيد.",
+        keywords: ["إعادة توزيع", "توزيع المعاش", "أنصبة", "رد النصيب"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "صرف مستحقات تأمينية ← مؤمن عليه (أحياء) / وفاة مؤمن عليه / وفاة صاحب معاش",
+        category: "خدمة نظام المزايا (صرف مستحقات تأمينية)",
+        note: "تشمل 4 مسارات: أحياء (مؤمن عليه)، وفاة مؤمن عليه، وفاة صاحب معاش، وغير نمطي.",
+        keywords: ["صرف مستحقات", "أحياء", "وفاة مؤمن عليه", "وفاة صاحب معاش", "غير نمطي", "sio", "pio"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعديل بيانات القائم بالصرف ← تعديل جهة الصرف / القائم بالصرف",
+        category: "خدمة نظام المزايا (تعديل بيانات القائم بالصرف)",
+        note: "لتغيير جهة الصرف (بنك/بريد/ميزة) أو تغيير الشخص القائم بالصرف.",
+        keywords: ["قائم بالصرف", "جهة الصرف", "تغيير بنك", "بريد", "ميزة", "حساب بنكي"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "المبالغ الموقوفة والمعلاة (للمستفيدين أو لصاحب المعاش)",
+        category: "خدمة نظام المزايا",
+        note: "تُنفّذ عبر CRM وبعدها Mainframe لصرف المبالغ الموقوفة أو المعلاة.",
+        keywords: ["موقوفة", "معلاة", "معاش موقوف", "مبالغ موقوفة", "mainframe", "crm"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تعويض الأجر ومصاريف الانتقال / مرضى (شامل الفشل الكلوي)",
+        category: "خدمة نظام المزايا",
+        note: "لصرف تعويض الأجر ومصاريف الانتقال لحالات الإصابة والمرض والفشل الكلوي.",
+        keywords: ["تعويض أجر", "مصاريف انتقال", "مرضى", "فشل كلوي", "إصابة"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "إخطار عن وفاة صاحب المعاش",
+        category: "خدمة نظام المزايا",
+        note: "لتسجيل إخطار الوفاة لإيقاف الصرف وتجهيز ملف المستفيدين.",
+        keywords: ["إخطار وفاة", "وفاة صاحب المعاش", "توقف معاش"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "انتفاع الأرملة بالتأمين الصحي",
+        category: "خدمة نظام المزايا",
+        note: "طلب انتفاع الأرملة بخدمات التأمين الصحي.",
+        keywords: ["انتفاع الأرملة", "تأمين صحي", "أرملة"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "صرف مستحقات مرتدة",
+        category: "خدمة نظام المزايا",
+        note: "لإعادة صرف مستحقات ارتدت مرة أخرى.",
+        keywords: ["مرتدة", "مستحقات مرتدة", "مبلغ مرتد"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "صرف النفقة الشرعية (صرف / إيقاف أو تعديل)",
+        category: "خدمة نظام المزايا",
+        note: "تشمل طلب صرف نفقة شرعية أو تعديل/إيقاف النفقة الشرعية.",
+        keywords: ["نفقة", "نفقة شرعية", "إيقاف نفقة", "تعديل نفقة"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "استقطاع المعاش (تسجيل / تعديل أو إيقاف)",
+        category: "خدمة نظام المزايا",
+        note: "لتسجيل أو تعديل أو إيقاف أي استقطاع على المعاش.",
+        keywords: ["استقطاع", "استقطاع المعاش", "خصم من المعاش", "إيقاف استقطاع"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "تأكيد المدد",
+        category: "خدمة نظام المزايا",
+        note: "لتأكيد مدد الاشتراك التأميني للمؤمن عليه.",
+        keywords: ["تأكيد المدد", "مدد الاشتراك", "مدة تأمينية"],
+        url: GUIDE_URL
+      },
+      {
+        type: "service",
+        number: "نظام المزايا",
+        title: "صرف تعويض البطالة (طلب جديد / متابعة)",
+        category: "خدمة نظام المزايا",
+        note: "تشمل تقديم طلب جديد أو متابعة صرف تعويض البطالة.",
+        keywords: ["بطالة", "تعويض بطالة", "متابعة بطالة"],
+        url: GUIDE_URL
+      },
+
+      /* ================= نماذج الهيئة (PDF) ================= */
+      {
+        type: "form",
         number: "20",
         title: "طلب صرف مستحقات تأمينية",
-        category: "المعاشات وصرف المستحقات",
+        category: "نماذج الهيئة",
         keywords: ["مستحقات", "صرف", "معاش", "وفاة", "هجرة", "سجن"],
         url: "https://drive.google.com/file/d/1BC7kpo75nxf0hivzSrascs-JS93q_3Ro/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "1",
         title: "طلب اشتراك مؤمن عليه",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["اشتراك", "عامل", "مؤمن عليه", "تعيين", "إصابة عمل"],
+        category: "نماذج الهيئة",
+        keywords: ["اشتراك", "عامل", "مؤمن عليه", "تعيين"],
         url: "https://drive.google.com/file/d/1BNRJ5fkHbvpBuFwuGWp5jtucZpVuyQde/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "2 مكرر",
         title: "طلب اشتراك منشأة",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["منشأة", "شركة", "اشتراك", "سجل تجاري", "بطاقة ضريبية"],
+        category: "نماذج الهيئة",
+        keywords: ["منشأة", "شركة", "اشتراك", "سجل تجاري"],
         url: "https://drive.google.com/file/d/1fBVD8RHKIC-5K6UvCEYlHj2GRmQHw_Nf/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "11",
         title: "توقيع صاحب العمل أو المدير المسؤول",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["توقيع", "معتمد", "تفويض", "مدير مسؤول", "بصمة"],
+        category: "نماذج الهيئة",
+        keywords: ["توقيع", "معتمد", "مدير مسؤول"],
         url: "https://drive.google.com/file/d/1cjTPG6VkxTZGA6QjCMgZaSbBDethsp5A/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "12",
-        title: "إخطار (تغيير - تحديث) في بيانات المنشأة",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["تحديث", "تغيير بيانات", "عنوان", "كيان قانوني", "منشأة"],
+        title: "إخطار (تغيير - تحديث) بيانات المنشأة",
+        category: "نماذج الهيئة",
+        keywords: ["تحديث", "تغيير بيانات", "منشأة"],
         url: "https://drive.google.com/file/d/1JHm7Q5tKQGDEmTL_z4bQl61QUjKdrg3U/view?usp=drivesdk"
       },
       {
-        number: "19",
-        title: "إقرار الرغبة في اشتراك عن إجازة خاصة",
-        category: "الإقرارات والإجازات",
-        keywords: ["إجازة خاصة", "اشتراك", "إقرار", "رغبة"],
-        url: "https://drive.google.com/file/d/1LoB6uTYC_XirehIR6jxOLuzWWtSftaJs/view?usp=drivesdk"
-      },
-      {
-        number: "19 مكرر",
-        title: "إقرار الرغبة في اشتراك عن إجازة للمستحقين",
-        category: "الإقرارات والإجازات",
-        keywords: ["مستحقين", "إجازة", "إقرار", "ورثة"],
-        url: "https://drive.google.com/file/d/1gnW6hS-4NvgUpSK9SdDI6ibfbMD-2UWn/view?usp=drivesdk"
-      },
-      {
-        number: "23",
-        title: "إخطار وقوع إصابة عمل خارج البلاد",
-        category: "الإصابات واللجان الطبية",
-        keywords: ["إصابة عمل", "خارج البلاد", "بالخارج", "إخطار"],
-        url: "https://drive.google.com/file/d/1GowbZ9OfJ9i41NkjEXvy5btp5T01NzwS/view?usp=drivesdk"
-      },
-      {
-        number: "24",
-        title: "إخطار وقوع إصابة عمل ناتجة عن الإجهاد",
-        category: "الإصابات واللجان الطبية",
-        keywords: ["إجهاد", "إصابة عمل", "إرهاق", "إخطار"],
-        url: "https://drive.google.com/file/d/1GX5ioW23d7vKmcmorLmIcN29ijC_pXB0/view?usp=drivesdk"
-      },
-      {
-        number: "25",
-        title: "طلب العرض على لجنة التحكيم الطبي",
-        category: "الإصابات واللجان الطبية",
-        keywords: ["تحكيم طبي", "لجنة طبية", "تظلم طبي", "عجز"],
-        url: "https://drive.google.com/file/d/16OM1wNaiY6knQICjgQFN9eTfqsIEZgii/view?usp=drivesdk"
-      },
-      {
+        type: "form",
         number: "26",
         title: "طلب صرف تعويض بطالة",
-        category: "المعاشات وصرف المستحقات",
-        keywords: ["بطالة", "تعويض", "فصل", "تعطل"],
+        category: "نماذج الهيئة",
+        keywords: ["بطالة", "تعويض", "فصل"],
         url: "https://drive.google.com/file/d/1y-9ZKbk1jsKRs3sY56ujrbD2FNZKP-y-/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "28",
         title: "طلب صرف الحقوق التأمينية لحالات المستفيدين",
-        category: "المعاشات وصرف المستحقات",
-        keywords: ["مستفيدين", "ورثة", "وفاة", "جنازة", "أرملة"],
+        category: "نماذج الهيئة",
+        keywords: ["مستفيدين", "ورثة", "وفاة", "إضافة مستفيد", "تعديل مستفيد"],
         url: "https://drive.google.com/file/d/1A95SomAmRVHysWSmNZjtNtYQsUYikRSN/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "29",
         title: "طلب صرف الحقوق التأمينية للأخوة والأخوات",
-        category: "المعاشات وصرف المستحقات",
-        keywords: ["أخوة", "أخوات", "إعالة", "مستفيدين"],
+        category: "نماذج الهيئة",
+        keywords: ["أخوة", "أخوات", "إعالة"],
         url: "https://drive.google.com/file/d/1pfIFBBJubk_Z0Gdj84kn3XE-50RM7CjQ/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "30",
         title: "طلب صرف الحقوق التأمينية لحالات المستفيدين",
-        category: "المعاشات وصرف المستحقات",
-        keywords: ["مستفيدين", "صرف معاش", "أبناء", "والدين"],
+        category: "نماذج الهيئة",
+        keywords: ["مستفيدين", "صرف معاش"],
         url: "https://drive.google.com/file/d/1yw3iOPKd2yRAm1tMAmXBh0XTgMuLxHPJ/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "31",
         title: "طلب صرف تعويض الأجر ومصاريف الانتقال",
-        category: "الإصابات واللجان الطبية",
+        category: "نماذج الهيئة",
         keywords: ["تعويض أجر", "انتقال", "إصابة", "مرض"],
         url: "https://drive.google.com/file/d/15IUwuK6vsZDC8humyV0b7-fWxGRsfsJu/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "32",
         title: "طلب صرف منحة (زواج / قطع)",
-        category: "المعاشات وصرف المستحقات",
-        keywords: ["منحة", "زواج", "قطع", "معاش"],
+        category: "نماذج الهيئة",
+        keywords: ["منحة", "زواج", "قطع", "بنت هتتزوج"],
         url: "https://drive.google.com/file/d/1Hj21N6T6bHXYolrp-ffL9h-Kr_pM10mZ/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "36",
         title: "إقرار بحدوث تغيير في شروط استحقاق المعاش",
-        category: "الإقرارات والإجازات",
-        keywords: ["تغيير شروط", "استحقاق", "معاش", "زواج", "تخرج"],
+        category: "نماذج الهيئة",
+        keywords: ["تغيير شروط", "الحالة الاجتماعية", "بنت", "زواج", "تخرج"],
         url: "https://drive.google.com/file/d/1sjiulDKazRmejtNu6a3WWvIDRgsHR2Bd/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "46",
         title: "طلب بيان عن حالة تأمينية / بيان معاش",
-        category: "الأرقام التأمينية والبيانات",
-        keywords: ["بيان معاش", "حالة تأمينية", "برنت", "كشف"],
+        category: "نماذج الهيئة",
+        keywords: ["بيان معاش", "برنت", "حالة تأمينية"],
         url: "https://drive.google.com/file/d/15sQcgySZlbfWGs0m7BJlKZuGX7_bIdqC/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "47",
         title: "طلب تسجيل أو تعديل رقم تأميني",
-        category: "الأرقام التأمينية والبيانات",
-        keywords: ["رقم تأميني", "تسجيل", "تعديل", "مواليد"],
+        category: "نماذج الهيئة",
+        keywords: ["رقم تأميني", "تسجيل", "تعديل"],
         url: "https://drive.google.com/file/d/1sLGJoU_69lGzShOacaQ8o4ME9F1a0tmV/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "47 مكرر",
         title: "طلب تسجيل أو تعديل رقم تأميني لأجنبي",
-        category: "الأرقام التأمينية والبيانات",
-        keywords: ["أجنبي", "جواز سفر", "رقم تأميني", "إقامة"],
+        category: "نماذج الهيئة",
+        keywords: ["أجنبي", "جواز سفر", "رقم تأميني"],
         url: "https://drive.google.com/file/d/1ZBoTwIRNs4kibvD-rPAg7uzZq6mfvwWP/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "49",
         title: "طلب تعديل (قائم صرف - جهة الصرف)",
-        category: "المعاشات وصرف المستحقات",
-        keywords: ["تعديل جهة الصرف", "بنك", "بريد", "ميزة", "قائم صرف"],
+        category: "نماذج الهيئة",
+        keywords: ["تعديل جهة الصرف", "قائم صرف", "بنك", "بريد"],
         url: "https://drive.google.com/file/d/1IJjDEb_674IOyYlv5PhSxEMw1M-Vl01Z/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "52",
         title: "إقرار بعدم الالتحاق بعمل أو مزاولة مهنة",
-        category: "الإقرارات والإجازات",
-        keywords: ["عدم عمل", "مزاولة مهنة", "إقرار", "معاش"],
+        category: "نماذج الهيئة",
+        keywords: ["عدم عمل", "مزاولة مهنة", "إقرار"],
         url: "https://drive.google.com/file/d/18WyUAhppalSJgtDZ83NE0plRNgE1LRcX/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "53",
         title: "إقرار بعدم زواج",
-        category: "الإقرارات والإجازات",
+        category: "نماذج الهيئة",
         keywords: ["عدم زواج", "أرملة", "بنت", "أخت", "إقرار"],
         url: "https://drive.google.com/file/d/1XwkVVmWgP0unoKEN3HGRbn-PF6JrYe2x/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "56",
         title: "طلب صرف المبالغ الموقوفة أو المعلاة",
-        category: "المعاشات وصرف المستحقات",
+        category: "نماذج الهيئة",
         keywords: ["موقوفة", "معلاة", "مستحقات", "صرف"],
         url: "https://drive.google.com/file/d/1GDr_Lhu2ov4zEGX_h7RYbn6Q_GjSDxxv/view?usp=drivesdk"
       },
       {
+        type: "form",
         number: "58",
         title: "طلب تحويل للكشف الطبي لإثبات حالة العجز",
-        category: "الإصابات واللجان الطبية",
-        keywords: ["كشف طبي", "عجز", "لجنة طبية", "تحويل"],
+        category: "نماذج الهيئة",
+        keywords: ["كشف طبي", "عجز", "لجنة طبية"],
         url: "https://drive.google.com/file/d/1Q3fTJMUPnhsex7OwHV-09S8nRMvwWa5b/view?usp=drivesdk"
       },
       {
-        number: "59",
-        title: "طلب العرض على لجنة عدم وجود عمل آخر / التظلم",
-        category: "الإصابات واللجان الطبية",
-        keywords: ["عدم وجود عمل آخر", "تظلم", "عجز جزئي"],
-        url: "https://drive.google.com/file/d/1VHLy4pbg_ZAkhQxcRcwFVO2O8THlhgUU/view?usp=drivesdk"
-      },
-      {
-        number: "61",
-        title: "طلب تخفيض اشتراكات التأمين الاجتماعي",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["تخفيض اشتراكات", "إصابات العمل", "مرض", "حقوق مالية"],
-        url: "https://drive.google.com/file/d/1-IKuYzb951EHgNeBDrBNC4X3Xf5t3uvP/view?usp=drivesdk"
-      },
-      {
-        number: "61 مكرر",
-        title: "طلب تخفيض اشتراكات التأمين (العلاج والرعاية الطبية)",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["تخفيض", "رعاية طبية", "علاج", "اشتراكات"],
-        url: "https://drive.google.com/file/d/1M1lHtosuV4DTVXuKUJsZC_y8Z3PfTYHF/view?usp=drivesdk"
-      },
-      {
-        number: "62",
-        title: "تظلم من قرار لجنة الإجهاد",
-        category: "الإصابات واللجان الطبية",
-        keywords: ["تظلم", "لجنة الإجهاد", "إجهاد"],
-        url: "https://drive.google.com/file/d/1ar_1pB9S8Cq8milqZ1X67kAASpPpWi_q/view?usp=drivesdk"
-      },
-      {
-        number: "63",
-        title: "طلب صرف إعانة العجز",
-        category: "المعاشات وصرف المستحقات",
-        keywords: ["إعانة عجز", "عجز", "صرف"],
-        url: "https://drive.google.com/file/d/11i5yfIepzwV7Fj64v413rg3rRpfwSsSx/view?usp=drivesdk"
-      },
-      {
-        number: "68",
-        title: "طلب العرض على لجنة فحص المنازعات",
-        category: "الشكاوى واللجان",
-        keywords: ["منازعات", "لجنة", "نزاع", "تظلم"],
-        url: "https://drive.google.com/file/d/1Bn1VRRgBEZRLldK3KZU37z7fkzDYB-qa/view?usp=drivesdk"
-      },
-      {
+        type: "form",
         number: "73",
         title: "طلب تقسيط مبالغ مستحقة",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["تقسيط", "أقساط", "مديونية", "مبالغ مستحقة"],
+        category: "نماذج الهيئة",
+        keywords: ["تقسيط", "أقساط", "مديونية"],
         url: "https://drive.google.com/file/d/1EXf3AbD4tQi1P-BzYgxef-NhS3YGF7d2/view?usp=drivesdk"
       },
       {
-        number: "74",
-        title: "طلب أداء القيمة الحالية للأقساط",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["قيمة حالية", "أقساط", "سداد مبكر"],
-        url: "https://drive.google.com/file/d/1KlDMjY8nAh_Jt5bHQnGUslYNCUofhMKe/view?usp=drivesdk"
-      },
-      {
+        type: "form",
         number: "76",
         title: "طلب إنهاء اشتراك منشأة",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["إنهاء اشتراك", "إغلاق منشأة", "تصفية", "إيقاف"],
+        category: "نماذج الهيئة",
+        keywords: ["إنهاء اشتراك", "إغلاق منشأة", "تصفية"],
         url: "https://drive.google.com/file/d/146UegCo0qWcS7vKEXwg1ORIQfKxzO4Ve/view?usp=drivesdk"
-      },
-      {
-        number: "77",
-        title: "طلب العرض على لجنة بحث اعتراضات أصحاب الأعمال",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["اعتراضات", "أصحاب الأعمال", "لجنة"],
-        url: "https://drive.google.com/file/d/1oll-R7mxMhBqAVVp2SuBiaOvom9tcVUE/view?usp=drivesdk"
-      },
-      {
-        number: "78",
-        title: "طلب استرداد / تحويل الرصيد الدائن",
-        category: "المنشآت وأصحاب الأعمال",
-        keywords: ["رصيد دائن", "استرداد", "تحويل رصيد"],
-        url: "https://drive.google.com/file/d/1rIY95c3nEEegsRhaiSTUyJrEKuFxlPHJ/view?usp=drivesdk"
       }
     ];
 
@@ -586,14 +673,14 @@
         .replace(/ى/g, "ي")
         .replace(/ة/g, "ه")
         .replace(/[\u064B-\u065F]/g, "")
-        .replace(/[^\u0600-\u06FF0-9\s]/g, " ")
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
     }
 
     function searchForms(query) {
       const clean = normalizeArabic(query);
-      const tokens = clean.split(" ").filter(Boolean);
+      const tokens = clean.split(" ").filter((t) => t.length > 1);
 
       return FORMS_DB
         .map((item) => {
@@ -601,14 +688,16 @@
           const hayCat = normalizeArabic(item.category);
           const hayNum = normalizeArabic(item.number);
           const hayKw = normalizeArabic(item.keywords.join(" "));
+          const hayNote = normalizeArabic(item.note || "");
 
           let score = 0;
           if (hayNum === clean || hayTitle.includes(clean)) score += 20;
 
           for (const t of tokens) {
             if (hayNum === t) score += 15;
-            if (hayTitle.includes(t)) score += 6;
-            if (hayKw.includes(t)) score += 4;
+            if (hayTitle.includes(t)) score += 7;
+            if (hayKw.includes(t)) score += 6;
+            if (hayNote.includes(t)) score += 3;
             if (hayCat.includes(t)) score += 2;
           }
 
@@ -633,16 +722,22 @@
         grid.className = "results-grid";
 
         results.forEach((form) => {
+          const isService = form.type === "service";
           const card = document.createElement("div");
-          card.className = "form-card";
+          card.className = `form-card ${isService ? "service-card" : ""}`;
+          const badge = isService ? form.number : `نموذج رقم (${form.number})`;
+          const linkText = isService ? "فتح دليل نظام المزايا" : "فتح / تحميل النموذج";
+          const noteHtml = form.note ? `<div class="form-note">${form.note}</div>` : "";
+
           card.innerHTML = `
             <div class="form-card-top">
               <span class="form-title">${form.title}</span>
-              <span class="form-num">نموذج رقم (${form.number})</span>
+              <span class="form-num">${badge}</span>
             </div>
             <span class="form-cat">${form.category}</span>
+            ${noteHtml}
             <a class="download-link" href="${form.url}" target="_blank" rel="noopener noreferrer">
-              فتح / تحميل النموذج
+              ${linkText}
             </a>
           `;
           grid.appendChild(card);
@@ -659,7 +754,7 @@
       messagesEl.innerHTML = "";
       appendMessage(
         "bot",
-        "السلام عليكم! محمد صبحي يرحب بك : اكتب اسم الخدمة أو الطلب (مثلاً: طلب صرف مستحقات تأمينية) أو رقم النموذج، وسأعرض لك رقم النموذج الصحيح ورابطه."
+        "السلام عليكم ! محمد صبحي يرحب بك .اكتب الحالة أو الخدمة (مثلاً: بنت هتغير الحالة الاجتماعية، إضافة مستفيد، نفقة شرعية) أو رقم النموذج، وسأعرض لك الخدمة المطلوبة والنموذج المرتبط بها ورابط التحميل."
       );
     }
 
@@ -675,16 +770,16 @@
       if (matches.length === 0) {
         appendMessage(
           "bot",
-          "لم أجد نموذجاً مطابقاً بدقة. جرّب كلمات مثل: مستحقات، اشتراك منشأة، تقسيط، إقرار زواج، أو رقم النموذج."
+          "لم أجد تطابقاً مباشراً. جرّب كلمات مثل: الحالة الاجتماعية، إضافة مستفيد، حمل، تعليم، عجز، نفقة شرعية، أو رقم النموذج."
         );
         return;
       }
 
       const top = matches[0];
       const lead =
-        matches.length === 1
-          ? `الطلب رقم (${top.number}) — ${top.title}.`
-          : `وجدت ${matches.length} نماذج قريبة؛ الأبرز هو نموذج رقم (${top.number}):`;
+        top.type === "service"
+          ? `الخدمة المطلوبة هي: ${top.title}`
+          : `النموذج المطلوب هو: نموذج رقم (${top.number}) — ${top.title}`;
 
       appendMessage("bot", lead, matches);
     });
