@@ -629,4 +629,75 @@
       msg.appendChild(p);
 
       if (results.length > 0) {
-        const grid = docume
+        const grid = document.createElement("div");
+        grid.className = "results-grid";
+
+        results.forEach((form) => {
+          const card = document.createElement("div");
+          card.className = "form-card";
+          card.innerHTML = `
+            <div class="form-card-top">
+              <span class="form-title">${form.title}</span>
+              <span class="form-num">نموذج رقم (${form.number})</span>
+            </div>
+            <span class="form-cat">${form.category}</span>
+            <a class="download-link" href="${form.url}" target="_blank" rel="noopener noreferrer">
+              فتح / تحميل النموذج
+            </a>
+          `;
+          grid.appendChild(card);
+        });
+
+        msg.appendChild(grid);
+      }
+
+      messagesEl.appendChild(msg);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function greet() {
+      messagesEl.innerHTML = "";
+      appendMessage(
+        "bot",
+        "أهلاً بك! اكتب اسم الخدمة أو الطلب (مثلاً: طلب صرف مستحقات تأمينية) أو رقم النموذج، وسأعرض لك رقم النموذج الصحيح ورابطه."
+      );
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = userInput.value.trim();
+      if (!q) return;
+
+      appendMessage("user", q);
+      userInput.value = "";
+
+      const matches = searchForms(q);
+      if (matches.length === 0) {
+        appendMessage(
+          "bot",
+          "لم أجد نموذجاً مطابقاً بدقة. جرّب كلمات مثل: مستحقات، اشتراك منشأة، تقسيط، إقرار زواج، أو رقم النموذج."
+        );
+        return;
+      }
+
+      const top = matches[0];
+      const lead =
+        matches.length === 1
+          ? `الطلب رقم (${top.number}) — ${top.title}.`
+          : `وجدت ${matches.length} نماذج قريبة؛ الأبرز هو نموذج رقم (${top.number}):`;
+
+      appendMessage("bot", lead, matches);
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        userInput.value = chip.dataset.q;
+        chatForm.dispatchEvent(new Event("submit"));
+      });
+    });
+
+    resetBtn.addEventListener("click", greet);
+    greet();
+  </script>
+</body>
+</html>
